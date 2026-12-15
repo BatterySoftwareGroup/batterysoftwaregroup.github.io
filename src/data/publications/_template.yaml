@@ -1,0 +1,17 @@
+# 논문 양식 — 이 파일은 사이트에 나오지 않습니다 (이름이 _로 시작).
+# 사용법: 이 내용을 복사해 제1저자성+연도+학술지약어.yaml 로 새 파일을 만듭니다 (예: kim2026eesb.yaml).
+# DOI만 있으면 제목·저자·학술지·연도·권호·쪽은 빌드할 때 자동으로 채워집니다.
+
+doi: 10.1039/d6eb00093b      # https://doi.org/ 뒤 부분만
+themes:                      # 1개 이상: cells-packs-bms / microstructures / techno-economic
+- microstructures
+# code: https://github.com/...   # 코드 저장소
+# not_lab: [J. Kim]              # 연구실 구성원이 아닌데 굵게 나오는 저자
+
+# DOI가 없는 특허·프리프린트는 아래를 직접 씁니다 (doi 줄은 지우기):
+# type: patent                   # journal / conference / patent / book
+# title: ...
+# authors: J. S. Kim, J. Song*   # * 교신, † 공동 1저자
+# venue: ...
+# year: 2027
+# link: https://...

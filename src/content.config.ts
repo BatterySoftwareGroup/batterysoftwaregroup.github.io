@@ -1,5 +1,5 @@
 // Lab data lives in src/data/ (one YAML file per member / paper / photo, each photo beside its file)
-// and src/content/**.md. Photos are referenced relatively (./hblee.jpg) and resized at build time.
+// and src/content/**.md. Files starting with _ are fill-in templates and are not shown. Photos are referenced relatively (./hblee.jpg) and resized at build time.
 // Edited directly on GitHub; see README.md.
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
@@ -12,7 +12,7 @@ const optDate = z.preprocess((v) => v || undefined, z.coerce.date().optional());
 const optUrl = z.string().url().or(z.literal('')).optional().transform((s) => s || undefined);
 
 const members = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: 'src/data/members' }), // file name = id
+  loader: glob({ pattern: '[^_]*.yaml', base: 'src/data/members' }), // file name = id
   schema: ({ image }) => z.object({
     name: z.string(),
     name_ko: opt,
@@ -39,7 +39,7 @@ const members = defineCollection({
 });
 
 const publications = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: 'src/data/publications' }),
+  loader: glob({ pattern: '[^_]*.yaml', base: 'src/data/publications' }),
   // With a DOI, title/authors/venue/year/volume come from Crossref at build time (src/pubs.ts);
   // a value written here overrides Crossref. Without a DOI they must be written here.
   schema: z.object({
@@ -61,7 +61,7 @@ const publications = defineCollection({
 
 // Markdown: one file per research topic / news post under src/content/.
 const research = defineCollection({
-  loader: glob({ pattern: '*.md', base: 'src/content/research' }),
+  loader: glob({ pattern: '[^_]*.md', base: 'src/content/research' }),
   schema: ({ image }) => z.object({
     title: z.string(),
     short: z.string(), // short label for filter chips, e.g. "Microstructures"
@@ -73,7 +73,7 @@ const research = defineCollection({
 });
 
 const news = defineCollection({
-  loader: glob({ pattern: '*.md', base: 'src/content/news' }),
+  loader: glob({ pattern: '[^_]*.md', base: 'src/content/news' }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
@@ -81,7 +81,7 @@ const news = defineCollection({
 });
 
 const gallery = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: 'src/data/gallery' }),
+  loader: glob({ pattern: '[^_]*.yaml', base: 'src/data/gallery' }),
   schema: ({ image }) => z.object({ image: image(), caption: z.string(), date: z.coerce.date() }), // image beside the file
 });
 
