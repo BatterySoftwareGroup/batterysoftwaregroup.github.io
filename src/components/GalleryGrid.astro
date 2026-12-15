@@ -1,6 +1,6 @@
 ---
 // Photo grid with a click-to-zoom lightbox. `limit` shows the first N photos and folds the rest
-// behind a "View all" button (home); without it every photo is shown (/gallery).
+// behind a "View all" button (home); without it every photo is shown.
 import { getCollection } from 'astro:content';
 const { limit } = Astro.props as { limit?: number };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');

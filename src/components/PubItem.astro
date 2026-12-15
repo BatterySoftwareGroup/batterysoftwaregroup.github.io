@@ -1,7 +1,7 @@
 ---
 // One publication entry: optional thumbnail, title, authors (lab members in bold, PI with *), a plain citation line
-// (venue, volume, year), then links and research-theme chips on one row. Used on /publications, /professor and home.
-// `filter` makes the theme chips buttons that drive the filter bar on /publications.
+// (venue, volume, year), then links and research-theme chips on one row. Used on home.
+// `filter` makes the theme chips buttons that drive the filter bar.
 import { getCollection } from 'astro:content';
 import { getMembers } from '../members';
 const { p, id, filter = false } = Astro.props;

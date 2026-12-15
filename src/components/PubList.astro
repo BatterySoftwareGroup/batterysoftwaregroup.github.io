@@ -1,5 +1,5 @@
 ---
-// Full publication list: theme filter + search + year groups. Used on /publications and on home.
+// Full publication list: theme filter + search + year groups. Used on home.
 import PubItem from './PubItem.astro';
 import { getPubs, KENTECH_SINCE } from '../pubs';
 import { getCollection } from 'astro:content';
@@ -70,7 +70,7 @@ const chip = 'tag-btn shrink-0 rounded-full border border-slate-300 px-3 py-1 te
     if (!b.closest('#pub-bar')) (document.getElementById('publications') ?? document.getElementById('pub-bar')!).scrollIntoView({ block: 'start' });
   });
   q.addEventListener('input', apply);
-  // Deep link from /research pages: /publications?tag=microstructures
+  // Deep link: /?tag=microstructures
   tag = new URLSearchParams(location.search).get('tag') ?? '';
   if (tag) apply();
 </script>
