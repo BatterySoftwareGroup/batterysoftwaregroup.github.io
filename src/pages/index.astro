@@ -13,6 +13,7 @@ import { getPubs } from '../pubs';
 import { getMembers } from '../members';
 import { getCollection, render } from 'astro:content';
 import { SITE } from '../site';
+import { Image } from 'astro:assets';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const topics = await Promise.all((await getCollection('research')).sort((a, b) => a.data.order - b.data.order).map(async (t) => ({ t, Content: (await render(t)).Content })));
 const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 4);
@@ -36,7 +37,7 @@ const h2 = 'reveal text-3xl font-bold text-ink dark:text-white';
       </p>
       {SITE.homePhoto && (
         <figure class="mt-6">
-          <img src={`${base}${SITE.homePhoto}`} alt={SITE.homePhotoCaption} class="w-full rounded-xl" />
+          <Image src={SITE.homePhoto} alt={SITE.homePhotoCaption ?? ''} width={1600} class="w-full rounded-xl" loading="eager" />
           <figcaption class="mt-2 text-center text-sm text-slate-500 italic">{SITE.homePhotoCaption}</figcaption>
         </figure>
       )}
@@ -64,7 +65,7 @@ const h2 = 'reveal text-3xl font-bold text-ink dark:text-white';
         {topics.map(({ t, Content }) => (
           <details id={`theme-${t.id}`} class="group scroll-mt-16 py-2">
             <summary class="flex cursor-pointer list-none items-center gap-5 py-3 [&::-webkit-details-marker]:hidden">
-              {(t.data.cover ?? t.data.image) && <img src={`${base}${t.data.cover ?? t.data.image}`} alt="" class="hidden h-20 w-28 shrink-0 rounded-lg object-contain sm:block" />}
+              {(t.data.cover ?? t.data.image) && <img src={(t.data.cover ?? t.data.image)!.src} alt="" class="hidden h-20 w-28 shrink-0 rounded-lg object-contain sm:block" />}
               <div class="flex-1">
                 <p class="font-bold tracking-wide text-ink uppercase group-hover:text-blue dark:text-white">{t.data.title}</p>
                 <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">{t.data.summary}</p>
@@ -73,7 +74,7 @@ const h2 = 'reveal text-3xl font-bold text-ink dark:text-white';
             </summary>
             <div class="pb-6 sm:pl-33">
               <div class="prose prose-slate max-w-3xl dark:prose-invert"><Content /></div>
-              {t.data.image && <img src={`${base}${t.data.image}`} alt="" class="mt-6 w-full max-w-3xl rounded-xl" loading="lazy" />}
+              {t.data.image && <img src={t.data.image.src} alt="" class="mt-6 w-full max-w-3xl rounded-xl" loading="lazy" />}
               <button type="button" class="tag-btn mt-6 rounded-full bg-blue px-4 py-1.5 text-sm font-semibold text-white hover:bg-navy" data-tag={t.id}>See all {inTheme(t.id)} publications in this theme ↓</button>
             </div>
           </details>

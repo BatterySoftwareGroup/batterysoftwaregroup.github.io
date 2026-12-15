@@ -2,5 +2,5 @@ name: Gyeomson Park
 role: PhD
 start: 2022-10-01
 email: gspark@kentech.ac.kr
-photo: /members/gspark.jpg
+photo: ./gspark.jpg
 interests: Battery degradation model; diagnosis and prognosis

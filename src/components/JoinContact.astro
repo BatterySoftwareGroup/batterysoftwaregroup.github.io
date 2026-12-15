@@ -1,13 +1,9 @@
 ---
-// Join us, how to apply, address + map. Positions are a draft — confirm with the PI. Used on home.
+// Join us, how to apply, address + map (text from src/data/site.yaml). Used on home.
 import { SITE } from '../site';
 const map = `https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed`;
-const positions = [
-  ['Ph.D. / M.S.–Ph.D. students', 'Battery modeling, BMS algorithms, impedance diagnostics, and data-driven prognostics.'],
-  ['Postdoctoral fellows', 'Electrochemical modeling, battery testing, or machine learning for energy systems.'],
-  ['Undergraduate interns', 'Hands-on research on battery data pipelines and cell testing during the semester or vacation.'],
-];
-const steps = ['A short CV', 'Transcript (unofficial is fine)', 'A few sentences on the research topic you are interested in'];
+const positions = SITE.positions.map((p) => [p.title, p.description]);
+const steps = SITE.apply;
 const h2 = 'scroll-mt-24 text-2xl font-bold text-ink dark:text-white';
 ---
   <div class="space-y-14">

@@ -1,4 +1,5 @@
-// Lab data lives in src/data/ (one YAML file per member / paper / photo) and src/content/**.md.
+// Lab data lives in src/data/ (one YAML file per member / paper / photo, each photo beside its file)
+// and src/content/**.md. Photos are referenced relatively (./hblee.jpg) and resized at build time.
 // Edited directly on GitHub; see README.md.
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
@@ -12,30 +13,23 @@ const optUrl = z.string().url().or(z.literal('')).optional().transform((s) => s 
 
 const members = defineCollection({
   loader: glob({ pattern: '*.yaml', base: 'src/data/members' }), // file name = id
-  schema: z.object({
+  schema: ({ image }) => z.object({
     name: z.string(),
     name_ko: opt,
     role: z.enum(['PI', 'Postdoc', 'PhD', 'MS', 'BS', 'Staff']), // program; Alumni is decided by `end`
     start: optDate, // joined
     end: optDate, // graduation / leaving date, entered when it happens: the person then shows under Alumni
     email: opt,
-    photo: opt, // path under public/, e.g. /members/jsong.jpg
+    photo: image().optional(), // beside this file, e.g. ./jsong.jpg
     interests: opt,
     current: opt, // Alumni only: current affiliation
     education: opt, // one line, e.g. "B.S. in Energy Engineering, KENTECH"
-    bio: opt, // short self-introduction paragraph (People page)
-    homepage: optUrl,
-  }),
-});
-
-const professor = defineCollection({
-  loader: file('src/data/professor.yaml'),
-  schema: z.object({
-    title: z.string(),
-    department: z.string(),
-    bio: z.string(),
-    education: z.array(z.object({ degree: z.string(), institution: z.string(), year: z.number() })),
-    experience: z.array(z.object({ position: z.string(), org: z.string(), period: z.string() })),
+    bio: opt, // short self-introduction paragraph
+    // PI only
+    title: opt,
+    department: opt,
+    degrees: z.array(z.object({ degree: z.string(), institution: z.string(), year: z.number() })).default([]),
+    experience: z.array(z.object({ position: z.string(), org: z.string(), period: z.string() })).default([]),
     awards: z.array(z.string()).default([]),
     cv: optUrl,
     scholar: optUrl,
@@ -61,7 +55,6 @@ const publications = defineCollection({
     themes: z.array(reference('research')).min(1), // research topic ids → filter buttons on home
     thumb: opt, // thumbnail under public/, e.g. /papers/thumbs/kim2026.png (4:3)
     code: optUrl, // code repository
-    highlight: z.boolean().default(false),
     not_lab: z.array(z.string()).default([]), // co-authors wrongly bolded as lab members (rare once Crossref gives full names)
   }),
 });
@@ -69,14 +62,13 @@ const publications = defineCollection({
 // Markdown: one file per research topic / news post under src/content/.
 const research = defineCollection({
   loader: glob({ pattern: '*.md', base: 'src/content/research' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     short: z.string(), // short label for filter chips, e.g. "Microstructures"
     summary: z.string(),
-    image: opt, // detail page: full infographic (1200×800)
-    cover: opt, // cards on home/list: simple text-free image (600×400); falls back to image
+    image: image().optional(), // full infographic shown when the theme unfolds, beside this file
+    cover: image().optional(), // small card image (text-free); falls back to image
     order: z.number().default(99),
-    related: z.array(z.string()).default([]), // publication ids
   }),
 });
 
@@ -85,14 +77,40 @@ const news = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
-    category: z.enum(['paper', 'award', 'event']).default('event'),
-    image: opt,
   }),
 });
 
 const gallery = defineCollection({
   loader: glob({ pattern: '*.yaml', base: 'src/data/gallery' }),
-  schema: z.object({ image: z.string(), caption: z.string(), date: z.coerce.date() }),
+  schema: ({ image }) => z.object({ image: image(), caption: z.string(), date: z.coerce.date() }), // image beside the file
 });
 
-export const collections = { members, professor, publications, research, news, gallery };
+const site = defineCollection({
+  loader: file('src/data/site.yaml'),
+  schema: ({ image }) => z.object({
+    name: z.string(),
+    fullName: z.string(),
+    fullNameKo: opt,
+    department: opt,
+    affiliation: z.string(),
+    affiliationFull: z.string(),
+    mission: z.string(),
+    tagline: z.string(),
+    about: z.string(),
+    homePhoto: image().optional(),
+    homePhotoCaption: opt,
+    recruiting: z.string(),
+    positions: z.array(z.object({ title: z.string(), description: z.string() })).default([]),
+    apply: z.array(z.string()).default([]),
+    email: z.string(),
+    phone: opt,
+    office: opt,
+    address: z.string(),
+    addressKo: opt,
+    mapQuery: z.string(),
+    github: optUrl,
+    noindex: z.boolean().default(false),
+  }),
+});
+
+export const collections = { site, members, publications, research, news, gallery };

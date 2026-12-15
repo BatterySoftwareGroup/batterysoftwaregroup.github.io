@@ -1,6 +1,43 @@
 name: Juhyun Song
 role: PI
 email: jsong@kentech.ac.kr
-photo: /members/jsong.jpg
+photo: ./jsong.jpg
 interests: Battery modeling, BMS algorithms, electrochemistry, techno-economic evaluation of energy systems
-homepage: https://scholar.google.com/citations?user=k7dqJSEAAAAJ
+
+# 교수 전용 항목 (홈 People의 교수 카드와 Education & Experience)
+title: Assistant Professor
+department: Department of Energy Engineering, Korea Institute of Energy Technology (KENTECH)
+bio: >
+  The overarching goal in my research is to understand various dynamics in energy systems and
+  optimize their physical designs and algorithms by developing mathematical models. My research
+  interests span a wide range of topics from microstructures of materials and electrodes, and
+  battery cells, packs, and algorithms, to techno-economic evaluations of energy systems.
+degrees: # 학력 (최근 순)
+  - degree: Ph.D.
+    institution: Massachusetts Institute of Technology
+    year: 2019
+  - degree: MBA
+    institution: MIT Sloan School of Management
+    year: 2019
+  - degree: B.S., summa cum laude
+    institution: Seoul National University
+    year: 2008
+experience: # 경력 (최근 순)
+  - position: Assistant Professor
+    org: Korea Institute of Energy Technology (KENTECH)
+    period: 2022 –
+  - position: Software Engineer (BMS)
+    org: Apple
+    period: 2020 – 2022
+  - position: Postdoctoral Researcher
+    org: Argonne National Laboratory
+    period: 2019 – 2020
+  - position: Battery Modeling Intern Engineer
+    org: Tesla
+    period: 2017, 2018 (summers)
+  - position: Senior Engineer and Manager
+    org: Samsung SDI
+    period: 2012 – 2015
+awards: [] # 수상: - 한 줄씩
+scholar: https://scholar.google.com/citations?user=k7dqJSEAAAAJ
+linkedin: https://www.linkedin.com/in/juhyunsong

@@ -1,0 +1,39 @@
+# 연구실 기본 정보 (홈 첫 화면, Join & Contact, 머리말·꼬리말). 비워 둔 항목('')은 화면에서 숨겨집니다.
+lab:
+  name: BSG
+  fullName: Battery Software Group
+  fullNameKo: '' # 한글 정식 명칭
+  department: Department of Energy Engineering
+  affiliation: KENTECH
+  affiliationFull: Korea Institute of Energy Technology
+  mission: Predicting batteries with physics and code. # 홈 큰 제목 한 문장
+  tagline: Mathematical models for battery cells, packs, BMS algorithms, and energy systems. # 검색·공유 미리보기 설명
+  about: We seek to understand the dynamics of energy systems and to optimize their physical designs and algorithms by building mathematical models. Our work spans electrode and material microstructures, battery cells, packs, and management algorithms, to techno-economic evaluations of energy systems, and we validate our models in our own battery testing lab.
+
+  # 홈 첫 사진: 이 폴더에 사진 파일을 두고 이름을 적습니다
+  homePhoto: ./home.jpg
+  homePhotoCaption: Prof. Song giving a talk at the BMS Symposium, 2026 Korean Battery Society Fall Meeting (Nov 6, 2026).
+
+  # Join us
+  recruiting: We have multiple open positions for PhD students and Postdoctoral Fellows. If interested, please contact Prof. Song by email with a short CV and your research interests.
+  positions:
+    - title: Ph.D. / M.S.–Ph.D. students
+      description: Battery modeling, BMS algorithms, impedance diagnostics, and data-driven prognostics.
+    - title: Postdoctoral fellows
+      description: Electrochemical modeling, battery testing, or machine learning for energy systems.
+    - title: Undergraduate interns
+      description: Hands-on research on battery data pipelines and cell testing during the semester or vacation.
+  apply: # How to apply: 지원 메일에 넣을 것
+    - A short CV
+    - Transcript (unofficial is fine)
+    - A few sentences on the research topic you are interested in
+
+  # Contact
+  email: jsong@kentech.ac.kr
+  phone: ''
+  office: Research Building 1, Room 201
+  address: Office 201, Research Building 1, KENTECH, 21 Kentech-gil, Naju-si, Jeonnam-Gwangju, Republic of Korea
+  addressKo: 전남광주통합특별시 나주시 켄텍길 21, 한국에너지공과대학교 연구 1동 201호
+  mapQuery: 한국에너지공과대학교 # Google 지도 검색어
+  github: '' # 연구실 GitHub 주소 (꼬리말 링크)
+  noindex: false # true면 검색 엔진에 노출되지 않음

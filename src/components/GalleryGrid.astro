@@ -2,16 +2,17 @@
 // Photo grid with a click-to-zoom lightbox. `limit` shows the first N photos and folds the rest
 // behind a "View all" button (home); without it every photo is shown.
 import { getCollection } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 const { limit } = Astro.props as { limit?: number };
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const photos = (await getCollection('gallery')).map((g) => g.data).sort((a, b) => +b.date - +a.date);
+const photos = await Promise.all((await getCollection('gallery')).map((g) => g.data).sort((a, b) => +b.date - +a.date)
+  .map(async (g) => ({ ...g, large: (await getImage({ src: g.image, width: 1600 })).src }))); // lightbox size
 const shown = limit ?? photos.length; // photos after this index stay hidden until "View all"
 ---
 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
   {photos.map((g, i) => (
       <figure hidden={i >= shown || undefined} data-in={i >= shown ? 'gallery-more' : undefined}>
-        <button type="button" class="lightbox-open block w-full cursor-zoom-in" data-src={`${base}${g.image}`} data-caption={g.caption}>
-          <img src={`${base}${g.image}`} alt={g.caption} class="aspect-[3/2] w-full rounded-xl object-cover" loading="lazy" />
+        <button type="button" class="lightbox-open block w-full cursor-zoom-in" data-src={g.large} data-caption={g.caption}>
+          <Image src={g.image} width={600} alt={g.caption} class="aspect-[3/2] w-full rounded-xl object-cover" loading="lazy" />
         </button>
         <figcaption class="mt-2 text-sm text-slate-600 dark:text-slate-300"><span class="mr-2 font-mono text-xs text-slate-400">{g.date.toISOString().slice(0, 10)}</span>{g.caption}</figcaption>
       </figure>
