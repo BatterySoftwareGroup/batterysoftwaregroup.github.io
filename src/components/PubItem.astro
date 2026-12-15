@@ -1,0 +1,60 @@
+---
+// One publication entry: optional thumbnail, title, authors (lab members in bold, PI with *), a plain citation line
+// (venue, volume, year), then links and research-theme chips on one row. Used on /publications, /professor and home.
+// `filter` makes the theme chips buttons that drive the filter bar on /publications.
+import { getCollection } from 'astro:content';
+import { getMembers } from '../members';
+const { p, id, filter = false } = Astro.props;
+const label = Object.fromEntries((await getCollection('research')).map((r) => [r.id, r.data.short]));
+const themes: string[] = p.themes.map((r: { id: string }) => r.id);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = p.doi ? `https://doi.org/${p.doi}` : p.link;
+const pdf = p.pdf && (p.pdf.startsWith('http') ? p.pdf : `${base}${p.pdf}`);
+const typeLabel = { journal: '', conference: 'Conference', patent: 'Patent', book: 'Book chapter' }[p.type];
+// BibTeX: authors "A, B, C*" → "A and B and C"; markers *† stripped.
+const entry = { journal: 'article', conference: 'inproceedings', patent: 'misc', book: 'incollection' }[p.type];
+const field = { journal: 'journal', conference: 'booktitle', patent: 'howpublished', book: 'booktitle' }[p.type];
+const bib = `@${entry}{${id},\n  title = {${p.title}},\n  author = {${p.authors.replace(/[*†]/g, '').split(/,\s*/).join(' and ')}},\n  ${field} = {${p.venue}},\n  year = {${p.year}}${p.volume ? `,\n  note = {${p.volume}}` : ''}${p.doi ? `,\n  doi = {${p.doi}}` : ''}\n}`;
+// Bold lab members, PI always with a *. Crossref gives full names, so "Solnip Lee" never matches our
+// "Seojun Lee"; hand-written author lists fall back to initials ("Seong-Wook Heo" → "S. W. Heo").
+// A member only counts from the year they joined, so older namesakes stay plain; not_lab overrides.
+const abbr = (n: string) => { const w = n.split(' '); const last = w.pop(); return [...w.flatMap((x) => x.split(/[-‐]/)).map((x) => `${x[0]}.`), last].join(' '); };
+const norm = (s: string) => s.normalize('NFKD').toLowerCase().replace(/[^a-z]/g, '');
+const same = (m: { name: string }, full: string | undefined, short: string) => (full ? norm(full) === norm(m.name) : short === abbr(m.name));
+const members = await getMembers();
+const authors = p.authors.split(/,\s*/).map((a: string, i: number) => {
+  const short = a.replace(/[*†]/g, ''), full = p.fullNames?.[i];
+  if (members.some((m) => m.role === 'PI' && same(m, full, short))) return `<strong class="text-ink dark:text-white">${a.includes('*') ? a : `${a}*`}</strong>`;
+  const lab = !p.not_lab.includes(short) && members.some((m) => m.role !== 'PI' && same(m, full, short) && (!m.start || p.year >= m.start.getUTCFullYear()));
+  return lab ? `<strong class="text-ink dark:text-white">${a}</strong>` : a;
+}).join(', ');
+const btn = 'rounded-full px-3 py-0.5 text-xs font-semibold';
+const chip = 'rounded-full bg-sky/10 px-2.5 py-0.5 text-xs font-medium text-blue';
+---
+<li class="pub flex gap-5" data-tags={`|${themes.join('|')}|`}>
+  {p.thumb && <img src={`${base}${p.thumb}`} alt="" class="hidden aspect-[4/3] w-36 shrink-0 rounded-lg border border-slate-200 object-cover sm:block dark:border-slate-700" loading="lazy" />}
+  <div class="min-w-0 border-l-4 border-sky pl-4">
+    <p class="font-semibold leading-snug text-ink dark:text-white">{href ? <a href={href} class="hover:text-blue hover:underline">{p.title}</a> : p.title}</p>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300" set:html={authors} />
+    <p class="mt-0.5 text-sm text-slate-500"><em class="text-slate-700 dark:text-slate-200">{p.venue}</em>{p.volume && `, ${p.volume}`} ({p.year}){typeLabel && <span class="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs dark:bg-slate-800">{typeLabel}</span>}</p>
+    <div class="mt-2 flex flex-wrap items-center gap-1.5">
+      {href && <a href={href} class:list={[btn, 'bg-blue text-white hover:bg-navy']}>{p.doi ? 'DOI →' : 'Link →'}</a>}
+      {pdf && <a href={pdf} class:list={[btn, 'bg-slate-600 text-white']}>PDF</a>}
+      {p.code && <a href={p.code} class:list={[btn, 'bg-ink text-white']}>Code →</a>}
+      <button type="button" class:list={[btn, 'copy-bib border border-slate-300 hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800']} data-bib={bib}>BibTeX</button>
+      {themes.length > 0 && <span class="mx-1 h-4 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true"></span>}
+      {themes.map((t) => filter
+        ? <button type="button" class:list={[chip, 'tag-btn hover:bg-sky/25']} data-tag={t}>{label[t]}</button>
+        : <span class={chip}>{label[t]}</span>)}
+    </div>
+  </div>
+</li>
+<script>
+  // Copy BibTeX to clipboard; button text flashes "Copied".
+  document.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.copy-bib');
+    if (!b) return;
+    await navigator.clipboard.writeText(b.dataset.bib!);
+    b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'BibTeX'), 1200);
+  });
+</script>

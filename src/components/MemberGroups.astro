@@ -1,0 +1,21 @@
+---
+// Current members grouped by role (PI excluded). Used on /members and on home.
+import MemberCard from './MemberCard.astro';
+import { getMembers } from '../members';
+const groups = [['Postdoc', 'Postdoctoral Researchers', 'Postdoctoral Researcher'], ['PhD', 'Ph.D. / M.S.–Ph.D. Students', 'Ph.D. Candidate'], ['MS', 'M.S. Students', 'M.S. Student'], ['Staff', 'Researchers & Staff', 'Researcher'], ['BS', 'Undergraduate Students', 'Undergraduate Researcher']];
+// Sort by start date, then by surname; no start date goes last.
+const surname = (m: any) => m.name.split(' ').pop();
+const byPeriod = (a: any, b: any) => (+a.start || Infinity) - (+b.start || Infinity) || surname(a).localeCompare(surname(b));
+const members = (await getMembers()).filter((m) => !m.alumni);
+---
+  {groups.map(([role, heading, label]) => {
+    const group = members.filter((m) => m.role === role).sort(byPeriod);
+    return group.length > 0 && (
+      <section class="mb-10">
+        <h2 class="reveal text-2xl font-bold text-ink dark:text-white">{heading} <span class="text-base font-normal text-slate-400">{group.length}</span></h2>
+        <div class="divide-y divide-slate-200 dark:divide-slate-700" data-stagger>
+          {group.map((m) => <MemberCard m={m} label={label} />)}
+        </div>
+      </section>
+    );
+  })}
