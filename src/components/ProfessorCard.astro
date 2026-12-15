@@ -1,5 +1,5 @@
 ---
-// Compact PI card for the home People section (full CV stays on /professor).
+// Compact PI card for the home People section (education & experience unfold below the card).
 import { getCollection, getEntry } from 'astro:content';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pi = (await getCollection('members')).find((m) => m.data.role === 'PI')!.data;
@@ -16,7 +16,21 @@ const links = [['Google Scholar', prof.scholar], ['ORCID', prof.orcid], ['Linked
     <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
       {pi.email && <a href={`mailto:${pi.email}`} class="text-blue hover:underline">{pi.email}</a>}
       {links.map(([label, url]) => <a href={url} class="text-slate-600 hover:underline dark:text-slate-300">{label} ↗</a>)}
-      <a href={`${base}/professor`} class="text-slate-600 hover:underline dark:text-slate-300">Education & Experience →</a>
     </p>
+    <button type="button" data-expand="people-pi" aria-expanded="false" class="expand-btn mt-4">Education & Experience</button>
   </div>
+</div>
+<div id="people-pi" class="mt-8 grid gap-8 md:grid-cols-2" hidden>
+  <div>
+    <h3 class="text-lg font-bold text-ink dark:text-white">Education</h3>
+    <ul class="mt-3 space-y-2">{prof.education.map((e) => <li><span class="mr-3 font-mono text-sm text-slate-500">{e.year}</span>{e.degree}, {e.institution}</li>)}</ul>
+  </div>
+  <div>
+    <h3 class="text-lg font-bold text-ink dark:text-white">Experience</h3>
+    <ul class="mt-3 space-y-2">{prof.experience.map((e) => <li><span class="mr-3 font-mono text-sm text-slate-500">{e.period}</span>{e.position}, {e.org}</li>)}</ul>
+  </div>
+  {prof.awards.length > 0 && <div class="md:col-span-2">
+    <h3 class="text-lg font-bold text-ink dark:text-white">Awards</h3>
+    <ul class="mt-3 list-disc space-y-1 pl-5">{prof.awards.map((a) => <li>{a}</li>)}</ul>
+  </div>}
 </div>

@@ -11,7 +11,7 @@ const themes = (await getCollection('research')).sort((a, b) => a.data.order - b
 const nav: [string, string, [string, string][]][] = [
   ['about', 'About', []],
   ['research', 'Research', themes],
-  ['people', 'People', [['people', 'Professor'], ['people-members', 'Graduate Students'], ['people-alumni', 'Alumni']]],
+  ['people', 'People', [['people', 'Professor'], ['people-pi', 'Education & Experience'], ['people-members', 'Graduate Students'], ['people-alumni', 'Alumni']]],
   ['publications', 'Publications', [['publications', 'Recent'], ['pubs-all', 'All publications']]],
   ['gallery', 'Gallery', []],
   ['join', 'Join & Contact', [['join', 'Join us'], ['apply', 'How to apply'], ['contact', 'Contact']]],
